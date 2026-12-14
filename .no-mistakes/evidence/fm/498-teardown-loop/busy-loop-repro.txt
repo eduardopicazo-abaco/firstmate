@@ -1,0 +1,6 @@
+--- old
+foreign live pid=90563 (not a job of this shell)
+OLD LOOP: still spinning after 200000 iterations (wait rc=0), 5s
+--- new
+foreign live pid=99066 (not a job of this shell)
+NEW HELPER: returned rc=0 after 0s
