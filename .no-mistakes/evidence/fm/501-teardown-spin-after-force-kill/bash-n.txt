@@ -1,0 +1,4 @@
+bash -n bin/fm-teardown.sh OK
+bash -n tests/fm-teardown.test.sh OK
+/bin/bash -n bin/fm-teardown.sh OK
+/bin/bash -n tests/fm-teardown.test.sh OK

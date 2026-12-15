@@ -1,0 +1,2 @@
+non-Orca plain teardown that succeeds: rc=0 meta=removed progress-record=removed
+non-Orca plain teardown refused for dirty copy: rc=1 REFUSED: worktree /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests progress-record=never written

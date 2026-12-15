@@ -1,0 +1,4 @@
+not ok - orca-progress-resume: a plain rerun should resume the interrupted cleanup
+REFUSED: Orca ship task task-x1 has no inspectable git worktree at /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.ZxnkIL/orca-progress-resume/wt.
+Cannot verify dirty or unlanded work; restore the worktree path or get explicit OK to discard, then --force.: expected exit 0, got 1
+rc=1

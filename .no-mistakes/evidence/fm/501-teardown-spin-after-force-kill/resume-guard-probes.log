@@ -1,0 +1,251 @@
+=== untouched: progress record after interrupted first teardown ===
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-untouched/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362854
+phase=processes-reaped at=1797362854
+phase=worktree-removed at=1797362855
+phase=parent-reported at=1797362855
+phase=records-exported at=1797362855
+--- plain rerun rc=0
+teardown: resuming cleanup for task-x1 after its own interrupted teardown removed the Orca worktree at /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-untouched/wt
+meta: removed
+progress record: removed
+
+=== release-mode: progress record after interrupted first teardown ===
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-release-mode/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362859
+phase=processes-reaped at=1797362860
+phase=worktree-removed at=1797362860
+phase=parent-reported at=1797362860
+phase=records-exported at=1797362860
+--- after mutation: sed -i '' 's/^mode=.*/mode=release/' state/task-x1.teardown-progress
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-release-mode/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=release
+phase=begun at=1797362859
+phase=processes-reaped at=1797362860
+phase=worktree-removed at=1797362860
+phase=parent-reported at=1797362860
+phase=records-exported at=1797362860
+--- plain rerun rc=1
+REFUSED: Orca ship task task-x1 has no inspectable git worktree at /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-release-mode/wt.
+meta: retained unchanged
+progress record: present
+
+=== duplicate-key: progress record after interrupted first teardown ===
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-duplicate-key/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362863
+phase=processes-reaped at=1797362863
+phase=worktree-removed at=1797362864
+phase=parent-reported at=1797362864
+phase=records-exported at=1797362864
+--- after mutation: printf 'worktree=/elsewhere\n' >> state/task-x1.teardown-progress
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-duplicate-key/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362863
+phase=processes-reaped at=1797362863
+phase=worktree-removed at=1797362864
+phase=parent-reported at=1797362864
+phase=records-exported at=1797362864
+worktree=/elsewhere
+--- plain rerun rc=1
+REFUSED: Orca ship task task-x1 has no inspectable git worktree at /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-duplicate-key/wt.
+meta: retained unchanged
+progress record: present
+
+=== unknown-key: progress record after interrupted first teardown ===
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-unknown-key/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362866
+phase=processes-reaped at=1797362867
+phase=worktree-removed at=1797362867
+phase=parent-reported at=1797362867
+phase=records-exported at=1797362867
+--- after mutation: printf 'extra=1\n' >> state/task-x1.teardown-progress
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-unknown-key/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362866
+phase=processes-reaped at=1797362867
+phase=worktree-removed at=1797362867
+phase=parent-reported at=1797362867
+phase=records-exported at=1797362867
+extra=1
+--- plain rerun rc=1
+REFUSED: Orca ship task task-x1 has no inspectable git worktree at /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-unknown-key/wt.
+meta: retained unchanged
+progress record: present
+
+=== no-removal-phase: progress record after interrupted first teardown ===
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-no-removal-phase/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362870
+phase=processes-reaped at=1797362871
+phase=worktree-removed at=1797362871
+phase=parent-reported at=1797362871
+phase=records-exported at=1797362871
+--- after mutation: sed -i '' '/^phase=worktree-removed/d' state/task-x1.teardown-progress
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-no-removal-phase/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362870
+phase=processes-reaped at=1797362871
+phase=parent-reported at=1797362871
+phase=records-exported at=1797362871
+--- plain rerun rc=1
+REFUSED: Orca ship task task-x1 has no inspectable git worktree at /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-no-removal-phase/wt.
+meta: retained unchanged
+progress record: present
+
+=== other-worktree: progress record after interrupted first teardown ===
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-other-worktree/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362874
+phase=processes-reaped at=1797362874
+phase=worktree-removed at=1797362875
+phase=parent-reported at=1797362875
+phase=records-exported at=1797362875
+--- after mutation: sed -i '' 's#^worktree=.*#worktree=/tmp/other#' state/task-x1.teardown-progress
+spawn_gen=teardown-test-task-x1
+worktree=/tmp/other
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362874
+phase=processes-reaped at=1797362874
+phase=worktree-removed at=1797362875
+phase=parent-reported at=1797362875
+phase=records-exported at=1797362875
+--- plain rerun rc=1
+REFUSED: Orca ship task task-x1 has no inspectable git worktree at /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-other-worktree/wt.
+meta: retained unchanged
+progress record: present
+
+=== other-selector: progress record after interrupted first teardown ===
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-other-selector/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362877
+phase=processes-reaped at=1797362878
+phase=worktree-removed at=1797362878
+phase=parent-reported at=1797362878
+phase=records-exported at=1797362878
+--- after mutation: sed -i '' 's/^orca_worktree_id=.*/orca_worktree_id=wt-other/' state/task-x1.teardown-progress
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-other-selector/wt
+backend=orca
+orca_worktree_id=wt-other
+mode=plain
+phase=begun at=1797362877
+phase=processes-reaped at=1797362878
+phase=worktree-removed at=1797362878
+phase=parent-reported at=1797362878
+phase=records-exported at=1797362878
+--- plain rerun rc=1
+REFUSED: Orca ship task task-x1 has no inspectable git worktree at /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-other-selector/wt.
+meta: retained unchanged
+progress record: present
+
+=== selector-still-present: progress record after interrupted first teardown ===
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-selector-still-present/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362881
+phase=processes-reaped at=1797362882
+phase=worktree-removed at=1797362882
+phase=parent-reported at=1797362882
+phase=records-exported at=1797362882
+--- after mutation: rm -f orca.log.removed
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-selector-still-present/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362881
+phase=processes-reaped at=1797362882
+phase=worktree-removed at=1797362882
+phase=parent-reported at=1797362882
+phase=records-exported at=1797362882
+--- plain rerun rc=1
+REFUSED: Orca ship task task-x1 has no inspectable git worktree at /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-selector-still-present/wt.
+meta: retained unchanged
+progress record: present
+
+=== record-symlink: progress record after interrupted first teardown ===
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-record-symlink/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362885
+phase=processes-reaped at=1797362885
+phase=worktree-removed at=1797362886
+phase=parent-reported at=1797362886
+phase=records-exported at=1797362886
+--- after mutation: mv state/task-x1.teardown-progress state/real && ln -s real state/task-x1.teardown-progress
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-record-symlink/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362885
+phase=processes-reaped at=1797362885
+phase=worktree-removed at=1797362886
+phase=parent-reported at=1797362886
+phase=records-exported at=1797362886
+--- plain rerun rc=1
+REFUSED: Orca ship task task-x1 has no inspectable git worktree at /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-record-symlink/wt.
+meta: retained unchanged
+progress record: present
+
+=== record-deleted: progress record after interrupted first teardown ===
+spawn_gen=teardown-test-task-x1
+worktree=/private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-record-deleted/wt
+backend=orca
+orca_worktree_id=wt-task-x1::/orca/wt-task-x1
+mode=plain
+phase=begun at=1797362888
+phase=processes-reaped at=1797362889
+phase=worktree-removed at=1797362889
+phase=parent-reported at=1797362889
+phase=records-exported at=1797362889
+--- after mutation: rm -f state/task-x1.teardown-progress
+(record absent)
+--- plain rerun rc=1
+REFUSED: Orca ship task task-x1 has no inspectable git worktree at /private/var/folders/w_/8b7_q8_s53n8gngkjzg3c0dw0000gn/T/fm-teardown-tests.nvwExg/adv-record-deleted/wt.
+meta: retained unchanged
+progress record: removed
+

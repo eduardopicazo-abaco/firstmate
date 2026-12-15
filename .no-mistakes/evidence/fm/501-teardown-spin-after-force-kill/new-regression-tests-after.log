@@ -1,0 +1,4 @@
+ok - plain teardown resumes an Orca cleanup its own interrupted run left after removing the worktree
+ok - a progress record from another incarnation never lets plain teardown skip the missing-worktree refusal
+/bin/bash $T/new.sh  2.83s user 3.38s system 63% cpu 9.850 total
+rc=0
